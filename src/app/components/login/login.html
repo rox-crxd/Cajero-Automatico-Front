@@ -1,0 +1,53 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="card shadow" style="width: 400px;">
+    <div class="card-body p-5">
+
+  <div class="text-center mb-4">
+        <div style="font-size: 3rem;">🏦</div>
+        <h3 class="fw-bold text-primary mt-2">Banco Peru</h3>
+        <p class="text-muted mb-0">Cajero Virtual</p>
+      </div>
+
+      <app-alerta></app-alerta>
+
+      <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">DNI</label>
+        <input
+          type="text"
+          class="form-control form-control-lg"
+          [(ngModel)]="dni"
+          placeholder="Ingrese sus 8 dígitos"
+          maxlength="8"
+          (keypress)="soloNumeros($event)"
+          (keyup.enter)="iniciarSesion()"
+        />
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Contraseña</label>
+        <input
+          type="password"
+          class="form-control form-control-lg"
+          [(ngModel)]="password"
+          placeholder="Ingrese su contraseña"
+          (keyup.enter)="iniciarSesion()"
+        />
+      </div>
+
+      <button
+        class="btn btn-primary btn-lg w-100"
+        (click)="iniciarSesion()"
+        [disabled]="cargando"
+      >
+        {{ cargando ? 'Ingresando...' : 'Ingresar' }}
+      </button>
+
+        <p class="text-center text-muted mt-4 mb-0" style="font-size: 0.85rem;">
+        Sistema de cajero automático — Lima, Perú
+      </p>
+
+    </div>
+  </div>
+</div>
